@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Birthday Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: black;
+      color: white;
+      text-align: center;
+    }
+    .page {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .active {
+      display: flex;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .cake {
+      font-size: 100px;
+      position: relative;
+      bottom: -200px;
+      animation: riseUp 3s forwards;
+    }
+    @keyframes riseUp {
+      from { bottom: -200px; }
+      to { bottom: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page 1: Black screen with button -->
+  <div id="page1" class="page active">
+    <button onclick="startCelebration()">Click Me 🎉</button>
+  </div>
+
+  <!-- Page 2: Confetti + Birthday message -->
+  <div id="page2" class="page">
+    <h1 style="color: #ff1493;">Happiessst Birthday Buddy 🎂✨</h1>
+    <button onclick="nextSlide()">Next ➡️</button>
+  </div>
+
+  <!-- Page 3: Paragraph + Cake -->
+  <div id="page3" class="page">
+    <p style="font-size: 22px; max-width: 600px;">
+      You are the best friend anyone could ask for 💖.  
+      Thank you for always being there, making life brighter, and sharing countless memories.  
+      Wishing you endless happiness today and always!
+    </p>
+    <div class="cake">🎂</div>
+  </div>
+
+  <!-- Confetti library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  <script>
+    function startCelebration() {
+      // Hide page1, show page2
+      document.getElementById("page1").classList.remove("active");
+      document.getElementById("page2").classList.add("active");
+
+      // Confetti blast
+      confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function nextSlide() {
+      // Hide page2, show page3
+      document.getElementById("page2").classList.remove("active");
+      document.getElementById("page3").classList.add("active");
+    }
+  </script>
+
+</body>
+</html>
